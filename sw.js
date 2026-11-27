@@ -1,4 +1,4 @@
-const CACHE = 'campo-eersa-mapa-v1';
+const CACHE = 'campo-eersa-mapa-v2';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'lib/jszip.min.js', 'lib/docx.js', 'lib/leaflet.js', 'lib/leaflet.css'];
 const OPCIONAL = ['calles.json'];   // las calles: si fallan, la app igual instala y lo reintenta después
 
