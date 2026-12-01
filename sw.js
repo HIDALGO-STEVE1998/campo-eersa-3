@@ -1,4 +1,4 @@
-const CACHE = 'campo-eersa-mapa-v2';
+const CACHE = 'campo-eersa-mapa-v4';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'lib/jszip.min.js', 'lib/docx.js', 'lib/leaflet.js', 'lib/leaflet.css'];
 const OPCIONAL = ['calles.json'];   // las calles: si fallan, la app igual instala y lo reintenta después
 
@@ -23,7 +23,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    const k = await caches.keys(); await Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)));
+    const k = await caches.keys(); await Promise.all(k.filter((x) => x.startsWith('campo-eersa-') && x !== CACHE).map((x) => caches.delete(x)));
     // si faltó algo opcional en la instalación, completarlo ahora
     const c = await caches.open(CACHE); for (const u of OPCIONAL) { if (!(await c.match(u))) await bajar(c, u, 2); }
     await self.clients.claim();
